@@ -16,8 +16,8 @@ client-side, what each arm leaks.
 |-----|------|----------------------|-------|
 | A | plaintext | raw float32 `vector` | baseline |
 | B | IronCore Cloaked AI | DPE ciphertext `tuple` | partial |
-| C | votee-vector-secure `searchable` | distance-preserving `vector` | "searchable" |
-| D | votee-vector-secure `strong` | AES-256-GCM `bytes` | "strong" |
+| C | vector-secure `searchable` | distance-preserving `vector` | "searchable" |
+| D | vector-secure `strong` | AES-256-GCM `bytes` | "strong" |
 
 Those letters are just the reference deployment. **Attacks never assume them** —
 every attack resolves its target arm by *role* (plaintext / searchable / opaque)
