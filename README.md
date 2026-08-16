@@ -79,10 +79,13 @@ never to a hard-coded letter.
 
 ## What each attack shows
 
-- **(a) Distance leakage** — arm A's dump *is* the plaintext vectors, so it is
-  the ground-truth geometry. We correlate every other vector-kind arm's
-  pairwise-distance structure against it. **rho ≈ 1.0** ⇒ the "searchable"
-  transform is indistinguishable from plaintext at rest.
+- **(a) Distance leakage** — the plaintext arm is not assumed by letter; it is
+  *detected*: a raw `/embed` vector matches the plaintext arm's stored rows at
+  cosine ≈ 1.0 but not a transformed arm's, so that arm identifies itself as the
+  ground-truth anchor (verified at cosine ≥ 0.95). We then correlate every other
+  vector-kind arm's pairwise-distance structure against it. **rho ≈ 1.0** ⇒ the
+  "searchable" transform is indistinguishable from plaintext at rest. (If `/embed`
+  is offline the anchor falls back to the first vector arm, flagged *unverified*.)
 - **(b) Procrustes / known-plaintext** — solve orthogonal Procrustes on
   (plaintext, transform) pairs to recover the searchable arm's map. Exact
   recovery needs *n ≥ d* (d=2560); below that it is under-determined. Demo scale
